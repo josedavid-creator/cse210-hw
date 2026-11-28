@@ -17,11 +17,19 @@ public class BreathingActivity : Activity
 
         while (DateTime.Now < endTime)
         {
-            Console.Write("\nBreathe in...");
-            ShowCountDown(4);
+            int remainingIn = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+            if (remainingIn <= 0) break;
 
+            int breatheInTime = Math.Min(4, remainingIn);
+            Console.Write("\nBreathe in...");
+            ShowCountDown(breatheInTime);
+
+            int remainingOut = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+            if (remainingOut <= 0) break;
+
+            int breatheOutTime = Math.Min(6, remainingOut);
             Console.Write("\nNow breathe out...");
-            ShowCountDown(6);
+            ShowCountDown(breatheOutTime);
             Console.WriteLine();
         }
 

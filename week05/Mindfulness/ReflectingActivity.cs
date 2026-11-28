@@ -88,8 +88,12 @@ public class ReflectingActivity : Activity
 
         while (DateTime.Now < endTime)
         {
+            int remainingSeconds = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+            if (remainingSeconds <= 0) break;
+
+            int pauseTime = Math.Min(10, remainingSeconds);
             Console.Write($"> {GetRandomQuestion()} ");
-            ShowSpinner(10);
+            ShowSpinner(pauseTime);
             Console.WriteLine();
         }
     }

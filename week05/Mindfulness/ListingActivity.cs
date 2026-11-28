@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 public class ListingActivity : Activity
 {
@@ -55,10 +56,44 @@ public class ListingActivity : Activity
         while (DateTime.Now < endTime)
         {
             Console.Write("> ");
-            string input = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(input))
+            string currentInput = "";
+
+            while (DateTime.Now < endTime)
             {
-                userList.Add(input);
+                if (Console.KeyAvailable)
+                {
+                    ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
+
+                    if (keyInfo.Key == ConsoleKey.Enter)
+                    {
+                        Console.WriteLine();
+                        break;
+                    }
+                    else if (keyInfo.Key == ConsoleKey.Backspace && currentInput.Length > 0)
+                    {
+                        currentInput = currentInput.Substring(0, currentInput.Length - 1);
+                        Console.Write("\b \b");
+                    }
+                    else if (!char.IsControl(keyInfo.KeyChar))
+                    {
+                        currentInput += keyInfo.KeyChar;
+                        Console.Write(keyInfo.KeyChar);
+                    }
+                }
+                else
+                {
+                    Thread.Sleep(50);
+                }
+            }
+
+            if (DateTime.Now >= endTime && !string.IsNullOrWhiteSpace(currentInput))
+            {
+                Console.WriteLine();
+            }
+
+            if (!string.IsNullOrWhiteSpace(currentInput))
+            {
+                userList.Add(currentInput);
             }
         }
 
