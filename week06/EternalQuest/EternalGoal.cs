@@ -6,9 +6,9 @@ public class EternalGoal : Goal
     {
     }
 
-    public override void RecordEvent()
+    public override int RecordEvent()
     {
-        // TODO: Implement recording event
+        return _points;
     }
 
     public override bool IsComplete()
@@ -18,6 +18,6 @@ public class EternalGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"EternalGoal:{_shortName}|{_description}|{_points}";
     }
 }

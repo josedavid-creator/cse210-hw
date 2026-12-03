@@ -9,9 +9,21 @@ public class SimpleGoal : Goal
         _isComplete = false;
     }
 
-    public override void RecordEvent()
+    public SimpleGoal(string name, string description, int points, bool isComplete) : base(name, description, points)
     {
-        // TODO: Implement recording event
+        _isComplete = isComplete;
+    }
+
+    public override int RecordEvent()
+    {
+        if (!_isComplete)
+        {
+            _isComplete = true;
+            return _points;
+        }
+
+        Console.WriteLine("This goal has already been completed. No additional points awarded.");
+        return 0;
     }
 
     public override bool IsComplete()
@@ -21,6 +33,6 @@ public class SimpleGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"SimpleGoal:{_shortName}|{_description}|{_points}|{_isComplete}";
     }
 }

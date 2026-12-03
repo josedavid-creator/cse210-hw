@@ -13,23 +13,46 @@ public class ChecklistGoal : Goal
         _bonus = bonus;
     }
 
-    public override void RecordEvent()
+    public ChecklistGoal(string name, string description, int points, int bonus, int target, int amountCompleted) : base(name, description, points)
     {
-        // TODO: Implement recording event
+        _bonus = bonus;
+        _target = target;
+        _amountCompleted = amountCompleted;
+    }
+
+    public override int RecordEvent()
+    {
+        if (_amountCompleted < _target)
+        {
+            _amountCompleted++;
+            int earnedPoints = _points;
+
+            if (_amountCompleted == _target)
+            {
+                earnedPoints += _bonus;
+                Console.WriteLine($"Bonus achieved! You earned an extra {_bonus} points!");
+            }
+
+            return earnedPoints;
+        }
+
+        Console.WriteLine("This checklist goal is already completely finished. No additional points awarded.");
+        return 0;
     }
 
     public override bool IsComplete()
     {
-        return false;
+        return _amountCompleted >= _target;
     }
 
     public override string GetDetailsString()
     {
-        return "";
+        string checkbox = IsComplete() ? "[X]" : "[ ]";
+        return $"{checkbox} {_shortName} ({_description}) -- Currently completed: {_amountCompleted}/{_target}";
     }
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"ChecklistGoal:{_shortName}|{_description}|{_points}|{_bonus}|{_target}|{_amountCompleted}";
     }
 }
